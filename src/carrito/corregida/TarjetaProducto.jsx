@@ -23,7 +23,10 @@ export default function TarjetaProducto({ producto, onAgregar, onVerDetalle }) {
           <button
             type="button"
             className="btn btn-sm btn-primary"
-            onClick={onAgregar}
+            onClick={(evento) => {
+              evento.stopPropagation();
+              onAgregar();
+            }}
           >
             Agregar {producto.nombre}
           </button>
