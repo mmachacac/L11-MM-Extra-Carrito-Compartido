@@ -27,11 +27,11 @@ export default function Vitrina({ productos, onAgregar, onVerDetalle }) {
         </select>
       </div>
       <div className="row row-cols-2 row-cols-md-3 g-3">
-        {visibles.map((producto, posicion) => (
+        {visibles.map((producto) => (
           <TarjetaProducto
             key={producto.id}
             producto={producto}
-            onAgregar={() => onAgregar(productos[posicion])}
+            onAgregar={() => onAgregar(producto)}
             onVerDetalle={() => onVerDetalle(producto)}
           />
         ))}
