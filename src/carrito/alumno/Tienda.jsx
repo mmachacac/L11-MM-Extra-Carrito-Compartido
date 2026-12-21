@@ -16,14 +16,40 @@ export default function Tienda({ productos }) {
     // TODO 5. Si el producto ya está en el carrito, un arreglo NUEVO donde ese ítem tiene cantidad + 1
     //         (un objeto nuevo, con ...item: nada de item.cantidad++). Si no está, al final un ítem nuevo con
     //         { id, nombre, precio, cantidad: 1 }. Usen setItems((previos) => ...). Busquen por id, no por posición.
+    setItems((previos) => {
+      if (previos.some((item) => item.id === producto.id)) {
+        return previos.map((item) =>
+          item.id === producto.id
+            ? { ...item, cantidad: item.cantidad + 1 }
+            : item
+        );
+      }
+
+      return [...previos, {
+        id: producto.id,
+        nombre: producto.nombre,
+        precio: producto.precio,
+        cantidad: 1
+      }];
+    });
   }
 
   function quitar(id) {
     // TODO 6. Una unidad menos de ese ítem; si llega a 0, la fila desaparece (map y luego filter).
+    setItems((previos) =>
+      previos
+        .map((item) =>
+          item.id === id
+            ? { ...item, cantidad: item.cantidad - 1 }
+            : item
+        )
+        .filter((item) => item.cantidad > 0)
+    );
   }
 
   function vaciar() {
     // TODO 7. El carrito vacío.
+    setItems([]);
   }
 
   // TODO 11. (Parte 3) Las UNIDADES del carrito: dos Fanta y una 7up son 3, no 2 (sumen las cantidades).
