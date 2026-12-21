@@ -39,7 +39,10 @@ export default function Tienda({ productos }) {
     setItems([]);
   }
 
-  const unidades = items.length;
+  const unidades = items.reduce(
+    (suma, item) => suma + item.cantidad,
+    0
+  );
 
   return (
     <CarritoContext.Provider value={{ items, unidades, quitar, vaciar }}>
