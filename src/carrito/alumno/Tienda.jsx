@@ -53,7 +53,10 @@ export default function Tienda({ productos }) {
   }
 
   // TODO 11. (Parte 3) Las UNIDADES del carrito: dos Fanta y una 7up son 3, no 2 (sumen las cantidades).
-  const unidades = 0;
+  const unidades = items.reduce(
+    (suma, item) => suma + item.cantidad,
+    0
+  );
 
   return (
     // El proveedor envuelve a TODOS los que usan el contexto (el Encabezado y el Carrito): un componente fuera
