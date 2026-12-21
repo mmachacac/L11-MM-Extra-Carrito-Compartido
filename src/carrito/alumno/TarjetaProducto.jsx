@@ -17,7 +17,14 @@ export default function TarjetaProducto({ producto, onAgregar, onVerDetalle }) {
               TODO 4. El botón está DENTRO del <article>, que también tiene onClick: un clic en el botón «sube»
                       (burbujea) hasta la tarjeta y abriría la ficha. Hay que cortarlo con el método del evento
                       que detiene la propagación. */}
-          <button type="button" className="btn btn-sm btn-primary">
+          <button 
+            type="button" 
+            className="btn btn-sm btn-primary" 
+            onClick={(evento) => {
+              evento.stopPropagation();
+              onAgregar();
+            }}
+          >
             Agregar {producto.nombre}
           </button>
         </div>

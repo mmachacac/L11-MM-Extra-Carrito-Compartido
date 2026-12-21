@@ -10,7 +10,9 @@ export default function Vitrina({ productos, onAgregar, onVerDetalle }) {
 
   // TODO 1. `visibles`: con "todas", todos los productos; si no, solo los de esa categoría.
   //         Ojo: el value del <select> llega como texto ("4") y producto.categoria es número (4).
-  const visibles = productos;
+  const visibles = categoria === "todas"
+    ? productos
+    : productos.filter(p => p.categoria === Number(categoria));
 
   return (
     <section aria-labelledby="titulo-vitrina">
@@ -30,6 +32,14 @@ export default function Vitrina({ productos, onAgregar, onVerDetalle }) {
                     onVerDetalle → avisa al padre con onVerDetalle(ESE producto)
                     Nada de posiciones: al filtrar, la posición en `visibles` no es la misma que en `productos`
                     (es el error de la guía del aula con los filtros de tareas). */}
+        {visibles.map((producto) => (
+          <TarjetaProducto
+            key={producto.id}
+            producto={producto}
+            onAgregar={() => onAgregar(producto)}
+            onVerDetalle={() => onVerDetalle(producto)}
+          />
+        ))}
       </div>
     </section>
   );
